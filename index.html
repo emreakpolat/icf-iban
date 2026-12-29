@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="yandex" content="noindex, nofollow, noarchive" />
   <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n5L7lNctVKUiLtqlMz14vTiDu/4YAlR2KMuxEumopC4='; style-src 'sha256-p5JmfUmI8D6sXHwchjsAXR60ZHe4RcfwFHmad3NlBqs='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none';" />
   <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
   <title>IBAN Bilgileri</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111827'/%3E%3Crect x='14' y='20' width='36' height='24' rx='5' fill='none' stroke='%23F9FAFB' stroke-width='3.5'/%3E%3Cpath d='M14 28h36' stroke='%2310B981' stroke-width='3.5'/%3E%3Ccircle cx='42' cy='36' r='2.5' fill='%23FBBF24'/%3E%3C/svg%3E"
-  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111827'/%3E%3Crect x='14' y='20' width='36' height='24' rx='5' fill='none' stroke='%23F9FAFB' stroke-width='3.5'/%3E%3Cpath d='M14 28h36' stroke='%2310B981' stroke-width='3.5'/%3E%3Ccircle cx='42' cy='36' r='2.5' fill='%23FBBF24'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f3f5f8;
@@ -127,6 +126,14 @@
       border: 0;
     }
 
+    .clipboard-trap {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .card {
       position: relative;
       background: var(--surface);
@@ -141,7 +148,6 @@
       box-shadow: 0 0 0 3px var(--success-soft), var(--shadow-card);
     }
 
-    /* Shared Button Mechanics */
     .btn {
       border: 0;
       margin: 0;
@@ -220,7 +226,6 @@
       display: block;
     }
 
-    /* Bank Account Cards */
     .bank-list {
       display: flex;
       flex-direction: column;
@@ -383,7 +388,13 @@
       line-height: 1.4;
     }
 
-    /* Toast Feedback */
+    .noscript-note {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -444,15 +455,13 @@
         padding: 11px 14px;
       }
     }
-  </style>
+</style>
 </head>
 <body>
   <main class="shell">
     <h1 class="sr-only">IBAN Bilgileri</h1>
 
-    <!-- Bank Account Cards -->
     <div class="bank-list">
-      <!-- Garanti BBVA -->
       <article class="card bank-card" data-bank="garanti" data-card="garanti">
         <div class="bank-accent" aria-hidden="true"></div>
         <div class="bank-header">
@@ -473,16 +482,14 @@
         <div class="owner-row">
           <div class="owner-meta">
             <span class="iban-label">Alıcı / Hesap Sahibi</span>
-            <span class="owner-title" id="garanti-owner">Gamze Şahin</span>
+            <span class="owner-title" id="garanti-owner"></span>
           </div>
           <button
             type="button"
             class="btn btn-compact btn-xs"
-            data-copy="Gamze Şahin"
-            data-label="Alıcı adı"
             data-target-card="garanti"
             data-owner-btn="garanti"
-            aria-label="Gamze Şahin adını kopyala"
+            aria-label="Alıcı adını kopyala"
           >
             <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -495,28 +502,14 @@
           </button>
         </div>
 
-        <div
-          class="iban-box"
-          data-iban-trigger="garanti"
-          title="Kopyalamak için dokun"
-        >
+        <div class="iban-box" data-iban-trigger="garanti" title="Kopyalamak için dokun">
           <span class="iban-label">IBAN</span>
-          <div class="iban-number" aria-label="TR68 0006 2000 2050 0006 2912 50">
-            <span class="iban-group">TR68</span>
-            <span class="iban-group">0006</span>
-            <span class="iban-group">2000</span>
-            <span class="iban-group">2050</span>
-            <span class="iban-group">0006</span>
-            <span class="iban-group">2912</span>
-            <span class="iban-group">50</span>
-          </div>
+          <div class="iban-number" id="garanti-iban"></div>
         </div>
 
         <button
           type="button"
           class="btn btn-primary"
-          data-copy="TR680006200020500006291250"
-          data-label="Garanti BBVA IBAN"
           data-target-card="garanti"
           data-iban-btn="garanti"
         >
@@ -531,7 +524,6 @@
         </button>
       </article>
 
-      <!-- VakıfBank -->
       <article class="card bank-card" data-bank="vakif" data-card="vakif">
         <div class="bank-accent" aria-hidden="true"></div>
         <div class="bank-header">
@@ -550,13 +542,11 @@
         <div class="owner-row">
           <div class="owner-meta">
             <span class="iban-label">Alıcı / Unvan</span>
-            <span class="owner-title" id="vakif-owner">İCF GÜZELLİK HİZMETLERİ TİCARET LİMİTED ŞİRKETİ</span>
+            <span class="owner-title" id="vakif-owner"></span>
           </div>
           <button
             type="button"
             class="btn btn-compact btn-xs"
-            data-copy="İCF GÜZELLİK HİZMETLERİ TİCARET LİMİTED ŞİRKETİ"
-            data-label="Şirket unvanı"
             data-target-card="vakif"
             data-owner-btn="vakif"
             aria-label="Şirket unvanını kopyala"
@@ -572,28 +562,14 @@
           </button>
         </div>
 
-        <div
-          class="iban-box"
-          data-iban-trigger="vakif"
-          title="Kopyalamak için dokun"
-        >
+        <div class="iban-box" data-iban-trigger="vakif" title="Kopyalamak için dokun">
           <span class="iban-label">IBAN</span>
-          <div class="iban-number" aria-label="TR38 0001 5001 5800 7391 9380 93">
-            <span class="iban-group">TR38</span>
-            <span class="iban-group">0001</span>
-            <span class="iban-group">5001</span>
-            <span class="iban-group">5800</span>
-            <span class="iban-group">7391</span>
-            <span class="iban-group">9380</span>
-            <span class="iban-group">93</span>
-          </div>
+          <div class="iban-number" id="vakif-iban"></div>
         </div>
 
         <button
           type="button"
           class="btn btn-primary"
-          data-copy="TR380001500158007391938093"
-          data-label="VakıfBank IBAN"
           data-target-card="vakif"
           data-iban-btn="vakif"
         >
@@ -609,6 +585,10 @@
       </article>
     </div>
 
+    <noscript>
+      <p class="noscript-note">Hesap bilgilerini görüntülemek için tarayıcıda JavaScript etkin olmalıdır.</p>
+    </noscript>
+
     <p class="hint-note">Transfer uygulamanızda kullanmak için ilgili alana dokunun.</p>
   </main>
 
@@ -616,35 +596,80 @@
     <span class="toast-dot" aria-hidden="true"></span>
     <span id="toast-text">Kopyalandı!</span>
   </div>
-
   <script>
     (function () {
-      const btnTimers = new WeakMap();
-      const toastEl = document.getElementById("toast");
-      const toastTextEl = document.getElementById("toast-text");
-      let toastTimer = 0;
+      if (window.top !== window.self) {
+        try {
+          window.top.location = window.self.location;
+        } catch (_) {}
+      }
+
+      var dec = typeof TextDecoder === "function" ? new TextDecoder("utf-8") : null;
+      function d(bytes, key) {
+        var arr = new Uint8Array(bytes.length);
+        for (var i = 0; i < bytes.length; i++) arr[i] = bytes[i] ^ key;
+        if (dec) return dec.decode(arr);
+        var out = "";
+        for (var j = 0; j < arr.length; j++) out += String.fromCharCode(arr[j]);
+        return decodeURIComponent(escape(out));
+      }
+
+      var gOwner = d([14,40,36,51,44,105,140,215,40,33,32,39],73);
+      var gIban = d([15,9,109,99,107,107,107,109,105,107,107,107,105,107,110,107,107,107,107,109,105,98,106,105,110,107],91);
+      var vOwner = d([177,197,54,51,85,50,182,233,47,48,57,57,177,197,62,85,61,177,197,47,56,48,33,57,48,39,177,197,85,33,177,197,54,52,39,48,33,85,57,177,197,56,177,197,33,48,49,85,176,235,177,197,39,62,48,33,177,197],117);
+      var vIban = d([51,53,84,95,87,87,87,86,82,87,87,86,82,95,87,87,80,84,94,86,94,84,95,87,94,84],103);
+
+      function renderGroupedIban(containerId, iban) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        el.textContent = "";
+        for (var i = 0; i < iban.length; i += 4) {
+          var sp = document.createElement("span");
+          sp.className = "iban-group";
+          sp.textContent = iban.slice(i, i + 4);
+          el.appendChild(sp);
+        }
+      }
+
+      var gOwnerEl = document.getElementById("garanti-owner");
+      var vOwnerEl = document.getElementById("vakif-owner");
+      if (gOwnerEl) gOwnerEl.textContent = gOwner;
+      if (vOwnerEl) vOwnerEl.textContent = vOwner;
+      renderGroupedIban("garanti-iban", gIban);
+      renderGroupedIban("vakif-iban", vIban);
+
+      var payloadMap = new WeakMap();
+      var gOwnerBtn = document.querySelector('[data-owner-btn="garanti"]');
+      var gIbanBtn = document.querySelector('[data-iban-btn="garanti"]');
+      var vOwnerBtn = document.querySelector('[data-owner-btn="vakif"]');
+      var vIbanBtn = document.querySelector('[data-iban-btn="vakif"]');
+
+      if (gOwnerBtn) payloadMap.set(gOwnerBtn, { value: gOwner, label: "Alıcı adı" });
+      if (gIbanBtn) payloadMap.set(gIbanBtn, { value: gIban, label: "Garanti BBVA IBAN" });
+      if (vOwnerBtn) payloadMap.set(vOwnerBtn, { value: vOwner, label: "Şirket unvanı" });
+      if (vIbanBtn) payloadMap.set(vIbanBtn, { value: vIban, label: "VakıfBank IBAN" });
+
+      var btnTimers = new WeakMap();
+      var toastEl = document.getElementById("toast");
+      var toastTextEl = document.getElementById("toast-text");
+      var toastTimer = 0;
 
       async function writeToClipboard(text) {
         if (navigator.clipboard && window.isSecureContext) {
           try {
             await navigator.clipboard.writeText(text);
             return true;
-          } catch (_) {
-            // Fall through to selection-based fallback
-          }
+          } catch (_) {}
         }
 
-        const helper = document.createElement("textarea");
+        var helper = document.createElement("textarea");
         helper.value = text;
         helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.top = "-9999px";
-        helper.style.left = "-9999px";
-        helper.style.opacity = "0";
+        helper.className = "clipboard-trap";
         document.body.appendChild(helper);
 
-        const prevSelection = document.getSelection();
-        const prevRange = prevSelection && prevSelection.rangeCount > 0
+        var prevSelection = document.getSelection();
+        var prevRange = prevSelection && prevSelection.rangeCount > 0
           ? prevSelection.getRangeAt(0)
           : null;
 
@@ -652,7 +677,7 @@
         helper.select();
         helper.setSelectionRange(0, helper.value.length);
 
-        let ok = false;
+        var ok = false;
         try {
           ok = document.execCommand("copy");
         } catch (_) {
@@ -678,21 +703,19 @@
       }
 
       function markButtonCopied(button) {
-        const labelEl = button.querySelector(".btn-label");
-        const defaultText = labelEl ? labelEl.getAttribute("data-default") : "";
-        const cardKey = button.getAttribute("data-target-card");
-        const cardEl = cardKey
-          ? document.querySelector('[data-card="' + cardKey + '"]')
-          : null;
+        var labelEl = button.querySelector(".btn-label");
+        var defaultText = labelEl ? labelEl.getAttribute("data-default") : "";
+        var cardKey = button.getAttribute("data-target-card");
+        var cardEl = cardKey ? document.querySelector('[data-card="' + cardKey + '"]') : null;
 
-        const prevTimer = btnTimers.get(button);
+        var prevTimer = btnTimers.get(button);
         if (prevTimer) window.clearTimeout(prevTimer);
 
         button.classList.add("is-copied");
         if (labelEl) labelEl.textContent = "Kopyalandı!";
         if (cardEl) cardEl.classList.add("is-highlighted");
 
-        const nextTimer = window.setTimeout(function () {
+        var nextTimer = window.setTimeout(function () {
           button.classList.remove("is-copied");
           if (labelEl && defaultText) labelEl.textContent = defaultText;
           if (cardEl) cardEl.classList.remove("is-highlighted");
@@ -702,11 +725,10 @@
       }
 
       async function handleCopyTrigger(button) {
-        const value = button.getAttribute("data-copy");
-        const label = button.getAttribute("data-label") || "Bilgi";
-        if (!value) return;
+        var entry = payloadMap.get(button);
+        if (!entry) return;
 
-        const success = await writeToClipboard(value);
+        var success = await writeToClipboard(entry.value);
         if (success) {
           if (typeof navigator.vibrate === "function") {
             try {
@@ -714,13 +736,14 @@
             } catch (_) {}
           }
           markButtonCopied(button);
-          showToast(label + " kopyalandı!");
+          showToast(entry.label + " kopyalandı!");
         } else {
           showToast("Metni seçip manuel kopyalayabilirsiniz.");
         }
       }
 
-      document.querySelectorAll("[data-copy]").forEach(function (button) {
+      [gOwnerBtn, gIbanBtn, vOwnerBtn, vIbanBtn].forEach(function (button) {
+        if (!button) return;
         button.addEventListener("click", function () {
           void handleCopyTrigger(button);
         });
@@ -730,12 +753,12 @@
         box.addEventListener("click", function () {
           var sel = window.getSelection ? window.getSelection().toString() : "";
           if (sel) return;
-          const bank = box.getAttribute("data-iban-trigger");
-          const matchingBtn = document.querySelector('[data-iban-btn="' + bank + '"]');
+          var bank = box.getAttribute("data-iban-trigger");
+          var matchingBtn = document.querySelector('[data-iban-btn="' + bank + '"]');
           if (matchingBtn) void handleCopyTrigger(matchingBtn);
         });
       });
     })();
-  </script>
+</script>
 </body>
 </html>
