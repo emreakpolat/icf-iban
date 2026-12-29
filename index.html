@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
+  <title>Gamze Şahin — IBAN Bilgileri</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111827'/%3E%3Crect x='14' y='20' width='36' height='24' rx='5' fill='none' stroke='%23F9FAFB' stroke-width='3.5'/%3E%3Cpath d='M14 28h36' stroke='%2310B981' stroke-width='3.5'/%3E%3Ccircle cx='42' cy='36' r='2.5' fill='%23FBBF24'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --bg-glow-a: rgba(16, 163, 92, 0.08);
+      --bg-glow-b: rgba(245, 180, 18, 0.09);
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e5e9f0;
+      --border-strong: #d5dce6;
+      --text: #0f172a;
+      --text-muted: #5b6577;
+      --btn-bg: #111827;
+      --btn-bg-hover: #1f2937;
+      --btn-text: #ffffff;
+      --btn-sec-bg: #eef2f6;
+      --btn-sec-hover: #e2e8f0;
+      --btn-sec-text: #0f172a;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.14);
+      --success-ring: rgba(5, 150, 105, 0.35);
+      --garanti: #00854a;
+      --garanti-soft: rgba(0, 133, 74, 0.1);
+      --vakif: #c98600;
+      --vakif-soft: rgba(245, 179, 1, 0.16);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.05);
+      --toast-bg: #111827;
+      --toast-text: #f9fafb;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --bg-glow-a: rgba(16, 185, 129, 0.11);
+        --bg-glow-b: rgba(251, 191, 36, 0.08);
+        --surface: #141923;
+        --surface-subtle: #0f141d;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.15);
+        --text: #f3f6fb;
+        --text-muted: #98a3b6;
+        --btn-bg: #f8fafc;
+        --btn-bg-hover: #e2e8f0;
+        --btn-text: #0b0e14;
+        --btn-sec-bg: rgba(255, 255, 255, 0.08);
+        --btn-sec-hover: rgba(255, 255, 255, 0.14);
+        --btn-sec-text: #f8fafc;
+        --success: #10b981;
+        --success-soft: rgba(16, 185, 129, 0.16);
+        --success-ring: rgba(16, 185, 129, 0.4);
+        --garanti: #22c574;
+        --garanti-soft: rgba(34, 197, 116, 0.14);
+        --vakif: #fbbf24;
+        --vakif-soft: rgba(251, 191, 36, 0.15);
+        --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 16px 36px rgba(0, 0, 0, 0.32);
+        --toast-bg: #f8fafc;
+        --toast-text: #0b0e14;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-a), transparent 46%),
+        radial-gradient(circle at 88% 84%, var(--bg-glow-b), transparent 48%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.18s ease;
+    }
+
+    .card.is-highlighted {
+      border-color: var(--success-ring);
+      box-shadow: 0 0 0 3px var(--success-soft), var(--shadow-card);
+    }
+
+    /* Recipient Header Card */
+    .recipient-card {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recipient-meta {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      color: var(--btn-text);
+      background: var(--btn-bg);
+    }
+
+    .recipient-text {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .recipient-name {
+      margin: 0;
+      font-size: clamp(16.5px, 4.4vw, 20px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    /* Shared Button Mechanics */
+    .btn {
+      border: 0;
+      margin: 0;
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 13px;
+      font-weight: 600;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.12s ease,
+        box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--success);
+      outline-offset: 2px;
+    }
+
+    .btn-compact {
+      flex-shrink: 0;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      gap: 6px;
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+    }
+
+    .btn-compact:hover {
+      background: var(--btn-sec-hover);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-bg-hover);
+    }
+
+    .btn.is-copied {
+      background: var(--success) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px var(--success-soft);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn .icon-check {
+      display: none;
+    }
+
+    .btn.is-copied .icon-copy {
+      display: none;
+    }
+
+    .btn.is-copied .icon-check {
+      display: block;
+    }
+
+    /* Bank Account Cards */
+    .bank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bank-card {
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .bank-accent {
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      opacity: 0.9;
+    }
+
+    .bank-card[data-bank="garanti"] .bank-accent {
+      background: linear-gradient(90deg, #00854a, #27c079);
+    }
+
+    .bank-card[data-bank="vakif"] .bank-accent {
+      background: linear-gradient(90deg, #d99200, #fbbf24);
+    }
+
+    .bank-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .bank-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .bank-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .bank-card[data-bank="garanti"] .bank-mark {
+      background: var(--garanti-soft);
+      color: var(--garanti);
+    }
+
+    .bank-card[data-bank="vakif"] .bank-mark {
+      background: var(--vakif-soft);
+      color: var(--vakif);
+    }
+
+    .bank-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .currency-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .iban-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 13px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .iban-box:hover {
+      border-color: var(--border-strong);
+    }
+
+    .iban-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .iban-number {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(12.2px, 3.55vw, 15.6px);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.45;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 5.5px;
+      user-select: text;
+    }
+
+    .iban-group {
+      white-space: nowrap;
+    }
+
+    .hint-note {
+      margin: 2px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      z-index: 50;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 375px) {
+      .shell {
+        gap: 11px;
+      }
+      .recipient-card {
+        padding: 14px 15px;
+      }
+      .bank-card {
+        padding: 15px;
+      }
+      .iban-box {
+        padding: 11px 12px;
+        margin-bottom: 11px;
+      }
+      .btn-primary {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <!-- Top Recipient Card -->
+    <section class="card recipient-card" data-card="recipient" aria-label="Alıcı Bilgisi">
+      <div class="recipient-meta">
+        <div class="avatar" aria-hidden="true">GŞ</div>
+        <div class="recipient-text">
+          <p class="eyebrow">Alıcı</p>
+          <h1 class="recipient-name" id="recipient-name">Gamze Şahin</h1>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-compact"
+        data-copy="Gamze Şahin"
+        data-label="Alıcı adı"
+        data-target-card="recipient"
+        aria-label="Gamze Şahin adını kopyala"
+      >
+        <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span class="btn-label" data-default="Kopyala">Kopyala</span>
+      </button>
+    </section>
+
+    <!-- Bank Account Cards -->
+    <div class="bank-list">
+      <!-- Garanti BBVA -->
+      <article class="card bank-card" data-bank="garanti" data-card="garanti">
+        <div class="bank-accent" aria-hidden="true"></div>
+        <div class="bank-header">
+          <div class="bank-brand">
+            <div class="bank-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c2.5 0 4.5 2 4.5 4.5S14.5 12 12 12 7.5 10 7.5 7.5 9.5 3 12 3Z"></path>
+                <path d="M12 12c2.5 0 4.5 2 4.5 4.5S14.5 21 12 21s-4.5-2-4.5-4.5S9.5 12 12 12Z"></path>
+                <path d="M3 12c0-2.5 2-4.5 4.5-4.5S12 9.5 12 12s-2 4.5-4.5 4.5S3 14.5 3 12Z"></path>
+                <path d="M12 12c0-2.5 2-4.5 4.5-4.5S21 9.5 21 12s-2 4.5-4.5 4.5S12 14.5 12 12Z"></path>
+              </svg>
+            </div>
+            <h2 class="bank-title">Garanti BBVA</h2>
+          </div>
+          <span class="currency-pill">TL</span>
+        </div>
+
+        <div
+          class="iban-box"
+          data-iban-trigger="garanti"
+          title="Kopyalamak için dokun"
+        >
+          <span class="iban-label">IBAN</span>
+          <div class="iban-number" aria-label="TR68 0006 2000 2050 0006 2912 50">
+            <span class="iban-group">TR68</span>
+            <span class="iban-group">0006</span>
+            <span class="iban-group">2000</span>
+            <span class="iban-group">2050</span>
+            <span class="iban-group">0006</span>
+            <span class="iban-group">2912</span>
+            <span class="iban-group">50</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-copy="TR680006200020500006291250"
+          data-label="Garanti BBVA IBAN"
+          data-target-card="garanti"
+        >
+          <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span class="btn-label" data-default="IBAN'ı Kopyala">IBAN'ı Kopyala</span>
+        </button>
+      </article>
+
+      <!-- VakıfBank -->
+      <article class="card bank-card" data-bank="vakif" data-card="vakif">
+        <div class="bank-accent" aria-hidden="true"></div>
+        <div class="bank-header">
+          <div class="bank-brand">
+            <div class="bank-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6l8 12 8-12"></path>
+                <path d="M8.5 6L12 11.5 15.5 6"></path>
+              </svg>
+            </div>
+            <h2 class="bank-title">VakıfBank</h2>
+          </div>
+          <span class="currency-pill">TL</span>
+        </div>
+
+        <div
+          class="iban-box"
+          data-iban-trigger="vakif"
+          title="Kopyalamak için dokun"
+        >
+          <span class="iban-label">IBAN</span>
+          <div class="iban-number" aria-label="TR38 0001 5001 5800 7391 9380 93">
+            <span class="iban-group">TR38</span>
+            <span class="iban-group">0001</span>
+            <span class="iban-group">5001</span>
+            <span class="iban-group">5800</span>
+            <span class="iban-group">7391</span>
+            <span class="iban-group">9380</span>
+            <span class="iban-group">93</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-copy="TR380001500158007391938093"
+          data-label="VakıfBank IBAN"
+          data-target-card="vakif"
+        >
+          <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span class="btn-label" data-default="IBAN'ı Kopyala">IBAN'ı Kopyala</span>
+        </button>
+      </article>
+    </div>
+
+    <p class="hint-note">Transfer uygulamanızda kullanmak için ilgili alana dokunun.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-text">Kopyalandı!</span>
+  </div>
+
+  <script>
+    (function () {
+      const btnTimers = new WeakMap();
+      const toastEl = document.getElementById("toast");
+      const toastTextEl = document.getElementById("toast-text");
+      let toastTimer = 0;
+
+      async function writeToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fall through to selection-based fallback
+          }
+        }
+
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.top = "-9999px";
+        helper.style.left = "-9999px";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+
+        const prevSelection = document.getSelection();
+        const prevRange = prevSelection && prevSelection.rangeCount > 0
+          ? prevSelection.getRangeAt(0)
+          : null;
+
+        helper.focus();
+        helper.select();
+        helper.setSelectionRange(0, helper.value.length);
+
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+
+        document.body.removeChild(helper);
+        if (prevRange && prevSelection) {
+          prevSelection.removeAllRanges();
+          prevSelection.addRange(prevRange);
+        }
+        return ok;
+      }
+
+      function showToast(message) {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = message;
+        toastEl.classList.add("is-visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 2200);
+      }
+
+      function markButtonCopied(button) {
+        const labelEl = button.querySelector(".btn-label");
+        const defaultText = labelEl ? labelEl.getAttribute("data-default") : "";
+        const cardKey = button.getAttribute("data-target-card");
+        const cardEl = cardKey
+          ? document.querySelector('[data-card="' + cardKey + '"]')
+          : null;
+
+        const prevTimer = btnTimers.get(button);
+        if (prevTimer) window.clearTimeout(prevTimer);
+
+        button.classList.add("is-copied");
+        if (labelEl) labelEl.textContent = "Kopyalandı!";
+        if (cardEl) cardEl.classList.add("is-highlighted");
+
+        const nextTimer = window.setTimeout(function () {
+          button.classList.remove("is-copied");
+          if (labelEl && defaultText) labelEl.textContent = defaultText;
+          if (cardEl) cardEl.classList.remove("is-highlighted");
+        }, 2100);
+
+        btnTimers.set(button, nextTimer);
+      }
+
+      async function handleCopyTrigger(button) {
+        const value = button.getAttribute("data-copy");
+        const label = button.getAttribute("data-label") || "Bilgi";
+        if (!value) return;
+
+        const success = await writeToClipboard(value);
+        if (success) {
+          if (typeof navigator.vibrate === "function") {
+            try {
+              navigator.vibrate(12);
+            } catch (_) {}
+          }
+          markButtonCopied(button);
+          showToast(label + " kopyalandı!");
+        } else {
+          showToast("Metni seçip manuel kopyalayabilirsiniz.");
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          void handleCopyTrigger(button);
+        });
+      });
+
+      document.querySelectorAll("[data-iban-trigger]").forEach(function (box) {
+        box.addEventListener("click", function () {
+          var sel = window.getSelection ? window.getSelection().toString() : "";
+          if (sel) return;
+          const bank = box.getAttribute("data-iban-trigger");
+          const matchingBtn = document.querySelector('[data-target-card="' + bank + '"][data-copy]');
+          if (matchingBtn) void handleCopyTrigger(matchingBtn);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
