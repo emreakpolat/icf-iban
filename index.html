@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
-  <title>IBAN Bilgileri — Gamze Şahin</title>
+  <title>IBAN Bilgileri</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -115,6 +115,18 @@
       gap: 14px;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .card {
       position: relative;
       background: var(--surface);
@@ -127,59 +139,6 @@
     .card.is-highlighted {
       border-color: var(--success-ring);
       box-shadow: 0 0 0 3px var(--success-soft), var(--shadow-card);
-    }
-
-    /* Recipient Header Card */
-    .recipient-card {
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .recipient-meta {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.03em;
-      color: var(--btn-text);
-      background: var(--btn-bg);
-    }
-
-    .recipient-text {
-      min-width: 0;
-    }
-
-    .eyebrow {
-      margin: 0 0 2px;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .recipient-name {
-      margin: 0;
-      font-size: clamp(16.5px, 4.4vw, 20px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      white-space: nowrap;
     }
 
     /* Shared Button Mechanics */
@@ -467,9 +426,6 @@
       .bank-list {
         gap: 10px;
       }
-      .recipient-card {
-        padding: 12px 14px;
-      }
       .bank-card {
         padding: 14px;
       }
@@ -492,34 +448,7 @@
 </head>
 <body>
   <main class="shell">
-    <!-- Top Recipient Card -->
-    <section class="card recipient-card" data-card="recipient" aria-label="Alıcı Bilgisi">
-      <div class="recipient-meta">
-        <div class="avatar" aria-hidden="true">GŞ</div>
-        <div class="recipient-text">
-          <p class="eyebrow">Alıcı</p>
-          <h1 class="recipient-name" id="recipient-name">Gamze Şahin</h1>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        class="btn btn-compact"
-        data-copy="Gamze Şahin"
-        data-label="Alıcı adı"
-        data-target-card="recipient"
-        aria-label="Gamze Şahin adını kopyala"
-      >
-        <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-        <span class="btn-label" data-default="Kopyala">Kopyala</span>
-      </button>
-    </section>
+    <h1 class="sr-only">IBAN Bilgileri</h1>
 
     <!-- Bank Account Cards -->
     <div class="bank-list">
@@ -538,7 +467,32 @@
             </div>
             <h2 class="bank-title">Garanti BBVA</h2>
           </div>
-          <span class="currency-pill">Gamze Şahin • TL</span>
+          <span class="currency-pill">Bireysel • TL</span>
+        </div>
+
+        <div class="owner-row">
+          <div class="owner-meta">
+            <span class="iban-label">Alıcı / Hesap Sahibi</span>
+            <span class="owner-title" id="garanti-owner">Gamze Şahin</span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-compact btn-xs"
+            data-copy="Gamze Şahin"
+            data-label="Alıcı adı"
+            data-target-card="garanti"
+            data-owner-btn="garanti"
+            aria-label="Gamze Şahin adını kopyala"
+          >
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span class="btn-label" data-default="Kopyala">Kopyala</span>
+          </button>
         </div>
 
         <div
