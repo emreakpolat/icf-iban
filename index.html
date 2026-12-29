@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
-  <title>Gamze Şahin — IBAN Bilgileri</title>
+  <title>IBAN Bilgileri — Gamze Şahin</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -346,14 +346,46 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 13px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
       cursor: pointer;
       transition: border-color 0.2s ease;
     }
 
     .iban-box:hover {
       border-color: var(--border-strong);
+    }
+
+    .owner-row {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .owner-meta {
+      min-width: 0;
+    }
+
+    .owner-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .btn-xs {
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 10px;
     }
 
     .iban-label {
@@ -430,20 +462,30 @@
 
     @media (max-width: 375px) {
       .shell {
-        gap: 11px;
+        gap: 10px;
+      }
+      .bank-list {
+        gap: 10px;
       }
       .recipient-card {
-        padding: 14px 15px;
+        padding: 12px 14px;
       }
       .bank-card {
-        padding: 15px;
+        padding: 14px;
+      }
+      .bank-header {
+        margin-bottom: 10px;
+      }
+      .owner-row {
+        padding: 9px 10px;
+        margin-bottom: 8px;
       }
       .iban-box {
-        padding: 11px 12px;
-        margin-bottom: 11px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
       }
       .btn-primary {
-        padding: 12px 14px;
+        padding: 11px 14px;
       }
     }
   </style>
@@ -496,7 +538,7 @@
             </div>
             <h2 class="bank-title">Garanti BBVA</h2>
           </div>
-          <span class="currency-pill">TL</span>
+          <span class="currency-pill">Gamze Şahin • TL</span>
         </div>
 
         <div
@@ -522,6 +564,7 @@
           data-copy="TR680006200020500006291250"
           data-label="Garanti BBVA IBAN"
           data-target-card="garanti"
+          data-iban-btn="garanti"
         >
           <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -547,7 +590,32 @@
             </div>
             <h2 class="bank-title">VakıfBank</h2>
           </div>
-          <span class="currency-pill">TL</span>
+          <span class="currency-pill">Kurumsal • TL</span>
+        </div>
+
+        <div class="owner-row">
+          <div class="owner-meta">
+            <span class="iban-label">Alıcı / Unvan</span>
+            <span class="owner-title" id="vakif-owner">İCF GÜZELLİK HİZMETLERİ TİCARET LİMİTED ŞİRKETİ</span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-compact btn-xs"
+            data-copy="İCF GÜZELLİK HİZMETLERİ TİCARET LİMİTED ŞİRKETİ"
+            data-label="Şirket unvanı"
+            data-target-card="vakif"
+            data-owner-btn="vakif"
+            aria-label="Şirket unvanını kopyala"
+          >
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span class="btn-label" data-default="Kopyala">Kopyala</span>
+          </button>
         </div>
 
         <div
@@ -573,6 +641,7 @@
           data-copy="TR380001500158007391938093"
           data-label="VakıfBank IBAN"
           data-target-card="vakif"
+          data-iban-btn="vakif"
         >
           <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -708,7 +777,7 @@
           var sel = window.getSelection ? window.getSelection().toString() : "";
           if (sel) return;
           const bank = box.getAttribute("data-iban-trigger");
-          const matchingBtn = document.querySelector('[data-target-card="' + bank + '"][data-copy]');
+          const matchingBtn = document.querySelector('[data-iban-btn="' + bank + '"]');
           if (matchingBtn) void handleCopyTrigger(matchingBtn);
         });
       });
